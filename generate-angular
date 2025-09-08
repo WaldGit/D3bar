@@ -1,0 +1,16 @@
+#! /bin/bash
+echo "Create new Angular Project"
+echo "Name of the project ?"
+read nameOfProject
+echo $nameOfProject
+sudo npm install -g @angular/cli@latest
+ng new angular-$nameOfProject
+cd angular-$nameOfProject
+ls
+git init
+git add .
+git commit -m 'initial commit'
+Gh auth login
+gh repo create $nameOfProject --public --push --source=. --remote=upstream
+#code .
+#ng serve -o --port 8888
